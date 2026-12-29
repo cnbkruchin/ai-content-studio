@@ -6,7 +6,16 @@
 หาสินค้า → ให้คะแนน → เขียนบท → สร้างภาพ/วิดีโอ/เสียง → ใส่ซับ → อนุมัติ → โพสต์
 ```
 
-## เริ่มใช้
+## ติดตั้งบน Windows
+
+1. [ดาวน์โหลด ZIP](https://github.com/cnbkruchin/ai-content-studio/archive/refs/heads/main.zip) แล้วแตกไฟล์ (Extract All)
+2. ดับเบิลคลิก `start-windows.bat` ครั้งแรกจะดาวน์โหลด Node.js และ ffmpeg ให้เอง แล้วเบราว์เซอร์จะเปิดขึ้นมา
+3. ดับเบิลคลิก `edit-keys-windows.bat` เมื่อต้องการใส่คีย์ บันทึกแล้วเปิดโปรแกรมใหม่
+
+ไม่ต้องใช้สิทธิ์ผู้ดูแลเครื่อง ส่วนประกอบอยู่ในโฟลเดอร์ `runtime/` และ `node_modules/` ของโปรแกรม
+อัปเดต: แตก ZIP รุ่นใหม่ แล้วคัดลอก `.env` กับ `data/` จากโฟลเดอร์เก่ามาใส่
+
+## ติดตั้งบน Mac / Linux
 
 ต้องมี Node.js 22.13 ขึ้นไป และ [ffmpeg](https://ffmpeg.org/download.html)
 

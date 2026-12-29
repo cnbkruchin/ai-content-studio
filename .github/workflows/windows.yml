@@ -11,13 +11,15 @@ jobs:
   install:
     runs-on: windows-latest
     timeout-minutes: 25
+    env:
+      STUDIO_DIR: 'C:\studio ทดสอบ' # มีเว้นวรรคและอักษรไทยโดยตั้งใจ
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install and make a clip
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $dir = "C:\studio " + [char]0x0E17 + [char]0x0E14 + [char]0x0E2A + [char]0x0E2D + [char]0x0E1A
+          $dir = $env:STUDIO_DIR
           New-Item -ItemType Directory $dir | Out-Null
           Get-ChildItem -Force | Where-Object Name -ne '.git' | Copy-Item -Destination $dir -Recurse
           $env:Path = "$env:SystemRoot\System32;$env:SystemRoot;$env:SystemRoot\System32\WindowsPowerShell\v1.0"
@@ -48,8 +50,11 @@ jobs:
             if ((Get-Item clip.mp4).Length -lt 50000) { throw 'clip too small' }
             "OK clip $((Get-Item clip.mp4).Length) bytes"
             Get-ChildItem "$dir\runtime" -Name
-          } finally { [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes("$PWD\out.txt")); Get-Content err.txt }
-          "STUDIO_DIR=$dir" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          } finally { Get-Content out.txt -Encoding UTF8; Get-Content err.txt -Encoding UTF8 }
+          # ซับไทยต้องใช้ฟอนต์ที่แนบมาและจัดวางสระ/วรรณยุกต์ด้วย HarfBuzz
+          Set-Location -LiteralPath "$dir\data\jobs\$id"
+          $log = cmd.exe /c "`"$dir\runtime\ffmpeg\bin\ffmpeg.exe`" -v verbose -f lavfi -i color=s=1080x1920:d=1 -vf ass=subs.ass:fontsdir=fonts -frames:v 1 -f null - 2>&1" | Out-String
+          if ($log -notmatch 'HarfBuzz' -or $log -notmatch 'fontselect: \(Kanit SemiBold.*-> Kanit-SemiBold') { $log; throw 'Thai subtitle font check failed' }
       - name: Second run finds the running program
         shell: powershell
         run: |

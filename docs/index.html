@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Content Studio: ดาวน์โหลดและติดตั้ง</title>
+<meta name="description" content="โปรแกรมช่วยหาสินค้า เขียนบท สร้างคลิป และโพสต์ สำหรับคนทำแอฟฟิลิเอต ติดตั้งบน Windows ด้วยการดับเบิลคลิก">
+<style>
+@font-face { font-family: Kanit; font-weight: 400; src: url(fonts/kanit-thai-400-normal.woff2); unicode-range: U+0E00-0E7F, U+200C-200D, U+25CC; }
+@font-face { font-family: Kanit; font-weight: 400; src: url(fonts/kanit-latin-400-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: Kanit; font-weight: 600; src: url(fonts/kanit-thai-600-normal.woff2); unicode-range: U+0E00-0E7F, U+200C-200D, U+25CC; }
+@font-face { font-family: Kanit; font-weight: 600; src: url(fonts/kanit-latin-600-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+:root { --bg: #f3f5f4; --card: #fff; --ink: #17211e; --mute: #51605b; --line: #d5dcd9; --main: #0f6b57; --on: #fff; --soft: #e3efeb; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111715; --card: #1a2220; --ink: #e8eeeb; --mute: #9aa8a3; --line: #33403c; --main: #5cc7ab; --on: #08201a; --soft: #20332d; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 17px/1.65 Kanit, "Leelawadee UI", Thonburi, sans-serif; background: var(--bg); color: var(--ink); }
+main { max-width: 820px; margin: 0 auto; padding: 56px 20px 72px; }
+h1, h2, h3, strong { font-weight: 600; } h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.25; margin: 0 0 12px; } h2 { font-size: 26px; margin: 56px 0 14px; } h3 { font-size: 18px; margin: 0 0 4px; }
+p { margin: 0 0 14px; } a { color: var(--main); } .mute { color: var(--mute); font-size: 15px; }
+.get { display: inline-block; margin: 14px 0 10px; padding: 13px 26px; border-radius: 10px; background: var(--main); color: var(--on); font-weight: 600; font-size: 19px; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
+img { display: block; width: 100%; height: auto; margin-top: 34px; border: 1px solid var(--line); border-radius: 12px; }
+ol.steps { padding: 0; margin: 0; list-style: none; counter-reset: s; } .steps li { counter-increment: s; position: relative; padding: 0 0 22px 52px; } .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--soft); color: var(--main); display: grid; place-items: center; font-weight: 600; } .steps p { margin: 0; }
+code { font: 15px/1.4 Consolas, monospace; background: var(--soft); padding: 2px 7px; border-radius: 5px; overflow-wrap: anywhere; }
+.scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; } td, th { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; } th { font-weight: 400; color: var(--mute); font-size: 15px; }
+details { border-bottom: 1px solid var(--line); padding: 12px 0; } summary { cursor: pointer; font-weight: 600; } details p { margin: 8px 0 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AI Content Studio</h1>
+  <p>โปรแกรมช่วยหาสินค้าแอฟฟิลิเอต เขียนบท สร้างคลิปแนวตั้ง และโพสต์ลง TikTok, Facebook และ YouTube ทำงานบนคอมพิวเตอร์ของคุณ</p>
+  <a class="get" href="https://github.com/cnbkruchin/ai-content-studio/archive/refs/heads/main.zip">ดาวน์โหลดสำหรับ Windows</a>
+  <p class="mute">Windows 10 หรือ 11 แบบ 64 บิต ต้องต่ออินเทอร์เน็ต</p>
+  <img src="products.png" width="2200" height="1200" alt="หน้าสินค้า แสดงสินค้าตัวอย่างพร้อมคะแนน ราคา และค่าคอมต่อชิ้น">
+
+  <h2>ติดตั้ง</h2>
+  <ol class="steps">
+    <li><h3>แตกไฟล์ ZIP</h3><p>คลิกขวาที่ไฟล์ที่ดาวน์โหลด เลือก “แยกทั้งหมด” (Extract All) อย่าเปิดจากใน ZIP โดยตรง</p></li>
+    <li><h3>ดับเบิลคลิก <code>start-windows.bat</code></h3><p>ถ้า Windows ขึ้นหน้าต่างเตือนสีน้ำเงิน กด “ข้อมูลเพิ่มเติม” แล้วกด “เรียกใช้ต่อไป” คำเตือนนี้ขึ้นเพราะไฟล์มาจากอินเทอร์เน็ตและไม่ได้ซื้อใบรับรอง</p></li>
+    <li><h3>รอจนเบราว์เซอร์เปิดเอง</h3><p>ครั้งแรกจะดาวน์โหลดส่วนประกอบราว 150 MB ครั้งต่อไปเปิดได้เลย ระหว่างใช้ให้เปิดหน้าต่างสีดำค้างไว้</p></li>
+  </ol>
+  <p>ลองได้ทันทีโดยไม่ใส่คีย์: กด “ค้นหาสินค้า” แล้ว “ทำคลิป” จะได้คลิปสไลด์ตัวอย่างแบบไม่มีเสียง</p>
+
+  <h2>ใส่คีย์เพื่อใช้งานจริง</h2>
+  <p>ดับเบิลคลิก <code>edit-keys-windows.bat</code> วางคีย์หลังเครื่องหมาย = บันทึก แล้วปิดและเปิดโปรแกรมใหม่ เริ่มจากสองตัวแรกก่อนก็ใช้ได้</p>
+  <div class="scroll"><table>
+    <tr><th>คีย์</th><th>ใช้ทำอะไร</th><th>ขอที่ไหน</th></tr>
+    <tr><td><code>ANTHROPIC_API_KEY</code></td><td>คิดคอนเทนต์ เขียนบท</td><td><a href="https://platform.claude.com">platform.claude.com</a></td></tr>
+    <tr><td><code>FAL_KEY</code></td><td>วิดีโอสมจริง เสียงพากย์ สลับตัวละคร</td><td><a href="https://fal.ai">fal.ai</a></td></tr>
+    <tr><td><code>SHOPEE_...</code></td><td>ค้นสินค้าขายดี ค่าคอมสูง</td><td><a href="https://affiliate.shopee.co.th">affiliate.shopee.co.th</a> เมนู Open API</td></tr>
+    <tr><td><code>FB_...</code> <code>YOUTUBE_...</code> <code>TIKTOK_...</code></td><td>โพสต์คลิป</td><td><a href="https://github.com/cnbkruchin/ai-content-studio#readme">ดูในคู่มือ</a></td></tr>
+  </table></div>
+  <p class="mute" style="margin-top:14px">Claude และ fal.ai คิดเงินตามการใช้งาน ควรตั้งวงเงินในบัญชีก่อนเริ่ม ห้ามส่งไฟล์ <code>.env</code> ให้คนอื่น เพราะมีคีย์ของคุณอยู่</p>
+
+  <h2>เมื่อมีปัญหา</h2>
+  <details><summary>ต้องใช้สิทธิ์ผู้ดูแลเครื่องไหม</summary><p>ไม่ต้อง ทุกอย่างอยู่ในโฟลเดอร์ของโปรแกรม ถ้าเลิกใช้ ลบทั้งโฟลเดอร์ได้เลย</p></details>
+  <details><summary>ดาวน์โหลดค้างหรือไม่สำเร็จ</summary><p>ปิดหน้าต่างแล้วดับเบิลคลิก <code>start-windows.bat</code> อีกครั้ง ส่วนที่ติดตั้งครบแล้วจะไม่ดาวน์โหลดซ้ำ</p></details>
+  <details><summary>อัปเดตรุ่นใหม่อย่างไรไม่ให้ข้อมูลหาย</summary><p>ปิดโปรแกรม ดาวน์โหลด ZIP ใหม่และแตกไฟล์ แล้วคัดลอกไฟล์ <code>.env</code> กับโฟลเดอร์ <code>data</code> จากโฟลเดอร์เก่ามาใส่</p></details>
+  <details><summary>ใช้ Mac หรือ Linux</summary><p>ยังไม่มีไฟล์ดับเบิลคลิก ให้ทำตามขั้นตอนใน<a href="https://github.com/cnbkruchin/ai-content-studio#readme">คู่มือ</a></p></details>
+</main>
+</body>
+</html>
