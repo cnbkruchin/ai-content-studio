@@ -1,0 +1,19 @@
+{
+  "name": "ai-content-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ระบบ AI ช่วยทำคลิปขายสินค้าแอฟฟิลิเอต: หาสินค้า เขียนสคริปต์ สร้างคลิป และโพสต์",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@fal-ai/client": "^1.11.0",
+    "zod": "^4.6.7"
+  }
+}
