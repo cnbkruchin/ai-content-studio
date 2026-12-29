@@ -1,0 +1,3 @@
+# เก็บ CRLF ไว้ตามที่ commit: Windows ต้องใช้ และ ZIP จาก GitHub ต้องได้ไฟล์เดียวกัน
+*.bat -text
+*.ps1 -text

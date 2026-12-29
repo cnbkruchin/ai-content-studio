@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import path from 'node:path';
 import { createFalClient } from '@fal-ai/client';
 import { cfg } from '../config.js';
 import { download, exists } from './media.js';
@@ -20,7 +21,7 @@ async function call(model, input) {
 }
 
 export async function upload(file, type) {
-  return fal().storage.upload(new File([await fs.readFile(file)], file.split('/').pop(), { type }));
+  return fal().storage.upload(new File([await fs.readFile(file)], path.basename(file), { type }));
 }
 
 export async function speech({ out, text, voice }) {

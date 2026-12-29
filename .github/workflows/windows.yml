@@ -1,0 +1,65 @@
+# ทดสอบตัวติดตั้งบน Windows จริง: เริ่มจากเครื่องที่ไม่มี Node.js/ffmpeg ใน PATH จนได้คลิป
+name: Windows installer
+on:
+  push:
+    branches: [main]
+    paths: ['**.bat', 'scripts/**', 'src/**', 'tests/**', 'package*.json', '.github/workflows/windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and make a clip
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = "C:\studio " + [char]0x0E17 + [char]0x0E14 + [char]0x0E2A + [char]0x0E2D + [char]0x0E1A
+          New-Item -ItemType Directory $dir | Out-Null
+          Get-ChildItem -Force | Where-Object Name -ne '.git' | Copy-Item -Destination $dir -Recurse
+          $env:Path = "$env:SystemRoot\System32;$env:SystemRoot;$env:SystemRoot\System32\WindowsPowerShell\v1.0"
+          $env:ANTHROPIC_API_KEY = ''
+          $p = Start-Process "$dir\start-windows.bat" -PassThru -RedirectStandardOutput out.txt -RedirectStandardError err.txt
+          $api = 'http://localhost:8787/api'
+          function Post($path, $body) { Invoke-RestMethod -Method Post "$api/$path" -ContentType 'application/json' -Body ($body | ConvertTo-Json) }
+          function Job($status) {
+            for ($i = 0; $i -lt 120; $i++) {
+              $j = (Invoke-RestMethod "$api/state").jobs[0]
+              if ($j.status -eq $status) { return }
+              if ($j.status -eq 'failed') { throw $j.error }
+              Start-Sleep 1
+            }
+            throw "timeout waiting for $status"
+          }
+          try {
+            for ($i = 0; ; $i++) {
+              try { Invoke-RestMethod "$api/state" | Out-Null; break } catch { if ($i -gt 200 -or $p.HasExited) { throw 'server did not start' } }
+              Start-Sleep 3
+            }
+            Post 'discover' @{} | Out-Null
+            $id = (Post 'job' @{ productId = 'demo:1'; style = 'ugc' }).id
+            Job 'script_ready'
+            Post 'job/render' @{ id = $id } | Out-Null
+            Job 'ready'
+            Invoke-WebRequest -UseBasicParsing "http://localhost:8787/media/job/$id" -OutFile clip.mp4
+            if ((Get-Item clip.mp4).Length -lt 50000) { throw 'clip too small' }
+            "OK clip $((Get-Item clip.mp4).Length) bytes"
+            Get-ChildItem "$dir\runtime" -Name
+          } finally { [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes("$PWD\out.txt")); Get-Content err.txt }
+          "STUDIO_DIR=$dir" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Second run finds the running program
+        shell: powershell
+        run: |
+          $env:Path = "$env:SystemRoot\System32;$env:SystemRoot;$env:SystemRoot\System32\WindowsPowerShell\v1.0"
+          & cmd.exe /c "`"$env:STUDIO_DIR\start-windows.bat`""
+          if ($LASTEXITCODE -ne 0) { throw 'second run failed' }
+      - name: Test suite with the bundled Node.js and ffmpeg
+        shell: powershell
+        run: |
+          $env:Path = "$env:STUDIO_DIR\runtime\node;$env:STUDIO_DIR\runtime\ffmpeg\bin;$env:SystemRoot\System32"
+          Set-Location -LiteralPath $env:STUDIO_DIR
+          npm.cmd test
+          if ($LASTEXITCODE -ne 0) { throw 'tests failed' }

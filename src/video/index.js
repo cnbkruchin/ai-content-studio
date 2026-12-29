@@ -94,5 +94,5 @@ async function finish(scenes, dir, onProgress) {
 
 /** ลบไฟล์ฉากเมื่อแก้บท เพื่อไม่ให้ใช้ของเก่าที่ไม่ตรงบท */
 export async function clearRender(id) {
-  await fs.rm(jobDir(id), { recursive: true, force: true });
+  await fs.rm(jobDir(id), { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); // Windows ลบไม่ได้ทันทีถ้าเบราว์เซอร์กำลังอ่านวิดีโอ
 }
