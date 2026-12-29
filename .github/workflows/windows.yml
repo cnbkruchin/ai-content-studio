@@ -50,17 +50,17 @@ jobs:
             if ((Get-Item clip.mp4).Length -lt 50000) { throw 'clip too small' }
             "OK clip $((Get-Item clip.mp4).Length) bytes"
             Get-ChildItem "$dir\runtime" -Name
+            # เปิดซ้ำตอนโปรแกรมทำงานอยู่ ต้องแค่เปิดเบราว์เซอร์แล้วจบ
+            $again = Start-Process "$dir\start-windows.bat" -PassThru -RedirectStandardOutput again.txt
+            $null = $again.Handle
+            if (-not $again.WaitForExit(60000) -or $again.ExitCode -ne 0) { throw 'opening twice failed' }
+            if ((Get-Content again.txt -Raw) -notmatch 'already running') { throw 'running program not detected' }
+            'OK opening twice'
           } finally { Get-Content out.txt -Encoding UTF8; Get-Content err.txt -Encoding UTF8 }
           # ซับไทยต้องใช้ฟอนต์ที่แนบมาและจัดวางสระ/วรรณยุกต์ด้วย HarfBuzz
           Set-Location -LiteralPath "$dir\data\jobs\$id"
           $log = cmd.exe /c "`"$dir\runtime\ffmpeg\bin\ffmpeg.exe`" -v verbose -f lavfi -i color=s=1080x1920:d=1 -vf ass=subs.ass:fontsdir=fonts -frames:v 1 -f null - 2>&1" | Out-String
           if ($log -notmatch 'HarfBuzz' -or $log -notmatch 'fontselect: \(Kanit SemiBold.*-> Kanit-SemiBold') { $log; throw 'Thai subtitle font check failed' }
-      - name: Second run finds the running program
-        shell: powershell
-        run: |
-          $env:Path = "$env:SystemRoot\System32;$env:SystemRoot;$env:SystemRoot\System32\WindowsPowerShell\v1.0"
-          & cmd.exe /c "`"$env:STUDIO_DIR\start-windows.bat`""
-          if ($LASTEXITCODE -ne 0) { throw 'second run failed' }
       - name: Test suite with the bundled Node.js and ffmpeg
         shell: powershell
         run: |
